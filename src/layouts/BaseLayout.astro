@@ -20,63 +20,28 @@ const canonicalURL = new URL(Astro.url.pathname, SITE.url);
 const publishedDate = '2026-07-02';
 
 const structuredData = {
-  '@context': 'https://schema.org',
-  '@graph': [
+  "@context": "https://schema.org",
+  "@graph": [
     {
-      '@type': 'WebSite',
-      '@id': `${SITE.url}/#website`,
-      url: SITE.url,
-      name: SITE.name,
-      description,
-      inLanguage: 'en-US',
+      "@type": "WebSite",
+      "@id": (SITE.url || SITE.origin) + "/#website",
+      url: (SITE.url || SITE.origin) + "/",
+      name: SITE.domain,
+      description: description,
     },
     {
-      '@type': 'WebPage',
-      '@id': `${SITE.url}/#webpage`,
-      url: SITE.url,
+      "@type": "WebPage",
+      "@id": new URL(Astro.url.pathname, (SITE.url || SITE.origin)).href + "#webpage",
+      url: new URL(Astro.url.pathname, (SITE.url || SITE.origin)).href,
       name: title,
-      description,
-      isPartOf: { '@id': `${SITE.url}/#website` },
-      datePublished: publishedDate,
-      dateModified: publishedDate,
-      inLanguage: 'en-US',
-    },
-    {
-      '@type': 'Product',
-      '@id': `${SITE.url}/#product`,
-      name: 'phx.monster Premium Domain Name',
-      description:
-        'The premium .monster domain for Phoenix tech — bold branding for the Southwest’s fastest-growing tech ecosystem. Available for acquisition.',
-      url: SITE.url,
-      image: OG_IMAGE,
-      category: 'Premium Domain Name',
-      brand: {
-        '@type': 'Brand',
-        name: 'phx.monster',
-      },
-      offers: {
-        '@type': 'Offer',
-        url: ACQUISITION_MAILTO,
-        priceCurrency: 'USD',
-        availability: 'https://schema.org/InStock',
-        seller: {
-          '@type': 'Organization',
-          name: SITE.name,
-          email: SITE.email,
-        },
-      },
-    },
-    {
-      '@type': 'Organization',
-      '@id': `${SITE.url}/#organization`,
-      name: SITE.name,
-      url: SITE.url,
-      email: SITE.email,
-      address: {
-        '@type': 'PostalAddress',
-        addressLocality: 'Phoenix',
-        addressRegion: 'AZ',
-        addressCountry: 'US',
+      description: description,
+      isPartOf: { "@id": (SITE.url || SITE.origin) + "/#website" },
+      about: {
+        "@type": "Thing",
+        "@id": (SITE.url || SITE.origin) + "/#domain",
+        name: SITE.domain,
+        description: description,
+        url: (SITE.url || SITE.origin) + "/",
       },
     },
   ],
